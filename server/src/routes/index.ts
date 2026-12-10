@@ -1,5 +1,7 @@
 import { Router, type Request, type Response } from 'express';
+import { adminRouter } from './admin.routes.js';
 import { authRouter } from './auth.routes.js';
+import { employeeRouter } from './employee.routes.js';
 
 export const apiRouter = Router();
 
@@ -8,3 +10,5 @@ apiRouter.get('/health', (_req: Request, res: Response) => {
 });
 
 apiRouter.use('/auth', authRouter);
+apiRouter.use('/admins', adminRouter);
+apiRouter.use('/employees', employeeRouter);
