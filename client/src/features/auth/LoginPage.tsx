@@ -27,7 +27,7 @@ export default function LoginPage() {
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { email: '', password: '' },
+    defaultValues: { email: 'tvfayiztv@gmail.com', password: '123456' },
   });
 
   useEffect(() => {
