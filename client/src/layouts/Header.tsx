@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, LogOut, Menu, Moon, Sun, User as UserIcon } from 'lucide-react';
 import { DropdownMenu } from '../components/ui/DropdownMenu';
@@ -33,6 +34,10 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
   const navigate = useNavigate();
 
   const title = getPageTitle(location.pathname, user?.role);
+
+  useEffect(() => {
+    document.title = `${title} · Talkisam`;
+  }, [title]);
 
   return (
     <header className="h-14 bg-surface border-b border-border px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">

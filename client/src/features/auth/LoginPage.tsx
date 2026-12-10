@@ -31,6 +31,7 @@ export default function LoginPage() {
   });
 
   useEffect(() => {
+    document.title = 'Sign in · Talkisam';
     return () => {
       clearAuthError();
     };

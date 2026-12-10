@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FileQuestion } from 'lucide-react';
 import { Button } from '../components/ui/Button';
@@ -8,6 +9,10 @@ export default function NotFoundPage() {
   const { user } = useAuth();
 
   const homePath = user?.role === 'employee' ? '/tasks' : '/dashboard';
+
+  useEffect(() => {
+    document.title = 'Page not found · Talkisam';
+  }, []);
 
   return (
     <div className="min-h-screen bg-bg text-text flex items-center justify-center p-4">
