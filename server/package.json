@@ -7,7 +7,9 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed:superadmin": "tsx src/scripts/seedSuperAdmin.ts",
+    "token": "tsx src/scripts/getIdToken.ts"
   },
   "dependencies": {
     "cors": "^2.8.5",
