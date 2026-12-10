@@ -1,7 +1,7 @@
-import { DevGallery } from './DevGallery';
+import { AppRoutes } from './routes';
 
 export function App() {
-  return <DevGallery />;
+  return <AppRoutes />;
 }
 
 export default App;
