@@ -86,3 +86,17 @@ export async function setEmployeeStatus(
   });
   return res.data.data;
 }
+
+export interface EmployeeOption {
+  id: string;
+  name: string;
+}
+
+export async function listEmployeeOptions(
+  signal?: AbortSignal
+): Promise<EmployeeOption[]> {
+  const res = await api.get<{ data: EmployeeOption[] }>('/employees/options', {
+    signal,
+  });
+  return res.data.data;
+}
