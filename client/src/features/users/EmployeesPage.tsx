@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { PageHeader } from '../../components/common/PageHeader';
 import { SearchInput } from '../../components/common/SearchInput';
@@ -17,6 +18,7 @@ import { useUsersList, type StatusFilter } from './useUsersList';
 export default function EmployeesPage() {
   const { user } = useAuth();
   const toast = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const canManage = user?.role === 'admin';
   const showManager = user?.role === 'superAdmin';
@@ -38,6 +40,16 @@ export default function EmployeesPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [deactivateTarget, setDeactivateTarget] = useState<User | null>(null);
+
+  useEffect(() => {
+    if (canManage && searchParams.get('new') === '1') {
+      setEditingUser(null);
+      setModalOpen(true);
+      const next = new URLSearchParams(searchParams);
+      next.delete('new');
+      setSearchParams(next, { replace: true });
+    }
+  }, [canManage, searchParams, setSearchParams]);
 
   const openCreate = () => {
     setEditingUser(null);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   CheckSquare,
@@ -73,6 +73,16 @@ export default function TasksPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Task | null>(null);
+
+  useEffect(() => {
+    if (isAdmin && searchParams.get('new') === '1') {
+      setEditingTask(null);
+      setFormOpen(true);
+      const next = new URLSearchParams(searchParams);
+      next.delete('new');
+      setSearchParams(next, { replace: true });
+    }
+  }, [isAdmin, searchParams, setSearchParams]);
 
   const openTaskPanel = (id: string) => {
     const next = new URLSearchParams(searchParams);

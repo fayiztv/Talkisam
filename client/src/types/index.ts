@@ -88,15 +88,28 @@ export interface TaskSummary {
 }
 
 export interface DashboardStats {
-  admins?: number;
-  activeAdmins?: number;
-  employees: number;
-  activeEmployees: number;
-  tasks: TaskSummary;
+  totalAdmins?: number;
+  totalEmployees: number;
+  totalTasks: number;
+  pending: number;
+  inProgress: number;
+  completed: number;
+  overdue: number;
+}
+
+export interface DashboardActivityItem {
+  id: string;
+  type: ActivityType;
+  from?: string;
+  to?: string;
+  message?: string;
+  actor: UserRef;
+  task: { id: string; title: string };
+  createdAt: string;
 }
 
 export interface DashboardData {
   scope: 'global' | 'team';
   stats: DashboardStats;
-  recentActivity: TaskActivity[];
+  recentActivity: DashboardActivityItem[];
 }
