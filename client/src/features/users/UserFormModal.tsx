@@ -22,7 +22,7 @@ import type { UserKind } from './useUsersList';
 const createSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters').max(80),
   email: z.string().trim().email('Enter a valid email address'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
+  password: z.string().min(6, 'Password must be at least 6 characters'),
   department: z.string().trim().max(80).optional(),
   phone: z.string().trim().max(30).optional(),
 });
